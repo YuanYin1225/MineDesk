@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>矿境 · 智慧矿山选配平台</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="workbar">
+  <strong id="version">MINE DESK</strong><span class="mode">本地运行</span>
+  <button data-click="recent" title="最近项目 Ctrl+R"><i data-ic="folder"></i>最近项目</button>
+  <span id="filename">未命名方案</span>
+  <button data-click="full" title="切换全屏 F11"><i data-ic="expand"></i><span id="screenLabel">全屏演示</span></button>
+  <button data-click="help" title="使用帮助 F1"><i data-ic="info"></i>帮助</button>
+</div>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" width="42" height="42" fill="none"><path d="M3 12 22 2l19 10v20L22 42 3 32Z" stroke="#39d8ff" stroke-width="2"/><path fill="#43dcff" d="M3 28 16 9l6 9 5-7 14 19-13-9-6 7-6-9-8 12Z"/><path fill="#177dff" d="M11 30l6-6 5 7 5-6 8 6-13 7Z"/></svg>
+    <b>矿境</b><span></span>
+    <label class="project"><input id="mine" placeholder="输入矿井 / 项目名称" aria-label="项目名称"><i data-ic="edit"></i></label>
+  </div>
+  <div class="mast"><h1>智慧矿山选配平台</h1></div>
+  <div class="actions"><button data-click="new" title="Ctrl+N"><i data-ic="plus"></i>新建</button><button data-click="open" title="Ctrl+O"><i data-ic="folder"></i>打开</button><button class="bright" data-click="save" title="Ctrl+S"><i data-ic="save"></i>保存</button><button data-click="as" title="Ctrl+Shift+S">另存为</button></div>
+</header>
+<main>
+ <nav>
+   <div class="cap"><span>系统导航</span><small>09</small></div>
+   <div id="menu"></div>
+   <div class="leftFoot"><div class="row"><span>已选系统</span><b id="coverage"></b></div><div id="meter"></div></div>
+ </nav>
+ <section>
+   <div class="viewbar">
+    <div id="tabs"></div>
+    <button class="plain" data-click="gallery"><i data-ic="gallery"></i>图集</button>
+    <button class="plain" id="own" data-click="own"><i data-ic="upload"></i><span>本矿图纸</span></button>
+   </div>
+   <div id="stage">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div id="diagram">
+      <img id="photo" alt="矿山剖面" draggable="false">
+      <div id="spots"></div><div id="marks"></div>
+    </div>
+    <div class="mapOverlay"><span id="mapCaption"></span><div class="row">
+      <button id="labels" data-click="labels" aria-label="切换标注"><i data-ic="tag"></i>标注</button>
+      <button title="放大查看" aria-label="放大查看" data-click="zoom"><i data-ic="expand"></i></button>
+    </div></div>
+    <div class="source"><span id="sourceNote"></span><button id="replace" hidden data-click="upload">更换图纸</button></div>
+   </div>
+   <div class="brief"><div class="question"><strong><i data-ic="talk"></i>现场沟通</strong><p id="tip"></p></div><button id="example" data-click="example"></button></div>
+ </section>
+ <aside>
+   <div class="rightCap"><h2 id="head"></h2><button data-click="custom" class="bright"><i data-ic="plus"></i>定制需求</button></div>
+   <div class="searchBox"><i data-ic="find"></i><input type="search" id="search" placeholder="搜索当前系统需求" aria-label="搜索需求"><button id="scope" data-click="scope">本系统<i data-ic="down"></i></button></div>
+   <div id="filters"></div>
+   <div id="items"></div>
+ </aside>
+</main>
+<footer>
+ <div id="total"></div>
+ <div id="status" role="status"></div>
+ <div class="actions"><button data-click="review"><i data-ic="list"></i>方案总览</button><button data-click="pdf"><i data-ic="doc"></i>方案 PDF</button><button class="cta" data-click="csv"><i data-ic="download"></i>导出需求清单</button></div>
+</footer>
+<input hidden type="file" id="upload" accept="image/png,image/jpeg,image/webp">
+<dialog id="dlg"></dialog>
+<dialog id="large">
+  <div class="row viewerbar">
+   <b id="caption"></b><span id="hint"></span>
+   <button aria-label="缩小" data-click="minus">−</button><button data-click="resetZoom" id="ratio">100%</button><button aria-label="放大" data-click="plus">＋</button>
+   <button aria-label="关闭" data-click="closeLarge"><i data-ic="x"></i></button>
+  </div>
+  <div id="scroll"><div id="paper"><img id="fullpic" alt="放大图纸" draggable="false"><div id="pins"></div></div></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="./app.js"></script>
+</body></html>

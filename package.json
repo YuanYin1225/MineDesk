@@ -1,0 +1,24 @@
+{
+  "name": "mine-desk",
+  "productName": "矿境智慧矿山选配平台",
+  "version": "1.0.0",
+  "private": true,
+  "description": "矿境 · 井工智慧矿山方案选配工作站",
+  "author": "矿境",
+  "main": "out/main.cjs",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "compile": "node scripts/compile.cjs && node --test test/*.test.cjs",
+    "start": "npm run compile && electron .",
+    "smoke": "node test/smoke.cjs",
+    "dist": "npm run compile && node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "7zip-bin": "5.2.0",
+    "electron": "45.8.1",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.0"
+  }
+}
